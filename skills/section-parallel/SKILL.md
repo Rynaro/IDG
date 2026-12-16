@@ -1,6 +1,6 @@
 ---
-name: idg-section-parallel
-description: Operationalizes the G5 gated parallel doc-section synthesis mode for IDG. Use when composing a large document (six or more independent sections) routed at the TRANCE tier; fires dependency-layering, bounded per-layer fan-out (up to five subagents), per-section CHT mini-gate, topological-order parent assembly, and provenance merge. Do NOT use for standard-tier or small documents — sequential composition is always the default.
+name: orran-section-parallel
+description: Operationalizes the G5 gated parallel doc-section synthesis mode for Orran. Use when composing a large document (six or more independent sections) routed at the TRANCE tier; fires dependency-layering, bounded per-layer fan-out (up to five subagents), per-section CHT mini-gate, topological-order parent assembly, and provenance merge. Do NOT use for standard-tier or small documents — sequential composition is always the default.
 metadata:
   methodology: IDG
 ---
@@ -22,7 +22,7 @@ Activate section-parallel synthesis only when **all** of these hold:
 
 - The document has **six or more sections** that the skeleton marks as **independent**
   within a topological layer (no section depends on a sibling in the same layer).
-- The composition is **read-only** — IDG never writes source files, so fan-out carries
+- The composition is **read-only** — Orran never writes source files, so fan-out carries
   no write-conflict risk and needs no worktree isolation.
 - The caller (cortex/host) routed the task at the **TRANCE** tier.
 
@@ -78,7 +78,7 @@ Helpfulness, and Truthfulness:
 The parent collects all returned sections and assembles the document **in topological
 order** (layer 0 first, then layer 1, …). Assembly is **selection, not averaging**: the
 parent takes each section as drafted by its subagent — it does not merge or blend two
-candidate prose variants into a mean. (IDG drafts each section once per branch; there is
+candidate prose variants into a mean. (Orran drafts each section once per branch; there is
 no multi-candidate vote to average. If the host ever supplies redundant drafts of the
 same section, the parent **selects** the higher per-section CHT score and discards the
 other; it never concatenates or averages prose.)
@@ -104,15 +104,15 @@ section, exactly one parent coherence pass. No further iteration. Deliver with f
 
 ## What this mode does NOT change
 
-- **No new write surface.** IDG remains read-only; fan-out is concurrent reads +
+- **No new write surface.** Orran remains read-only; fan-out is concurrent reads +
   in-context drafting. No worktree, no file writes by subagents.
 - **No averaging of prose.** Assembly is topological selection; conflicts become
   `[DISPUTED]`, never a blended mean.
 - **No unbounded loops.** The per-section one-revision cap and the single coherence pass
-  preserve IDG's "one gate, one revision max" guarantee at both granularities.
+  preserve Orran's "one gate, one revision max" guarantee at both granularities.
 - **No default change.** Sequential composition stays the standard-tier default; this
   mode is gated behind the six-independent-section + TRANCE threshold.
 
 ---
 
-*Scribe — Section-Parallel Skill*
+*Orran — Section-Parallel Skill*

@@ -73,7 +73,7 @@ Use for release notes, changelogs, and PR summaries — narrating what changed a
 
 ## Provenance
 
-- **Scribe version**: <version>
+- **Orran version**: <version>
 - **Document type**: change-narrative
 - **Generated**: [timestamp]
 - **Source artifacts**: [list; ECL envelope sources MAY be cited as `ecl://thread/<thread_id>/message/<message_id>`; when the envelope carries `ise.assertion_grade`, append it, e.g. `(validated)`, so upstream work that was mechanically validated is distinguishable from work that was only self-attested]
@@ -95,4 +95,4 @@ Use for release notes, changelogs, and PR summaries — narrating what changed a
 
 ---
 
-*Scribe — Change Narrative Template*
+*Orran — Change Narrative Template*

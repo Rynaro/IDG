@@ -17,7 +17,7 @@ permissions:
 
 jobs:
   release:
-    name: Release IDG v${{ inputs.version }}
+    name: Release Orran v${{ inputs.version }}
     uses: Rynaro/eidolons/.github/workflows/eidolon-release-template.yml@main
     with:
       version: ${{ inputs.version }}

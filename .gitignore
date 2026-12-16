@@ -3,3 +3,8 @@
 *.swo
 *~
 .claude/
+!evals/fixtures/.claude/
+evals/fixtures/.claude/*
+!evals/fixtures/.claude/agents/
+evals/fixtures/.claude/agents/*
+!evals/fixtures/.claude/agents/orran.md

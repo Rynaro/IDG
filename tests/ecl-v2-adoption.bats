@@ -223,10 +223,10 @@ teardown() {
 }
 
 @test "convergence: verify-incoming.md accepted-artifact table is preserved (IDG-specific inbound edges)" {
-  grep -q '| `atlas` | PROPOSE, INFORM | `scout-report` |' "${REPO_ROOT}/skills/verify-incoming/SKILL.md"
+  grep -q '| `locke` | PROPOSE, INFORM | `scout-report` |' "${REPO_ROOT}/skills/verify-incoming/SKILL.md"
   grep -q '| `spectra` | PROPOSE, INFORM | `spec` |' "${REPO_ROOT}/skills/verify-incoming/SKILL.md"
   grep -q '| `apivr` | INFORM, PROPOSE | `change-summary` |' "${REPO_ROOT}/skills/verify-incoming/SKILL.md"
-  grep -q '| `vigil` | PROPOSE, INFORM | `root-cause-report` |' "${REPO_ROOT}/skills/verify-incoming/SKILL.md"
+  grep -q '| `nashu` | PROPOSE, INFORM | `root-cause-report` |' "${REPO_ROOT}/skills/verify-incoming/SKILL.md"
 }
 
 @test "convergence: verify-incoming.md posture is still BLOCKING (unchanged by convergence)" {

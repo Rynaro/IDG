@@ -1,5 +1,5 @@
 ---
-name: idg-verification
+name: orran-verification
 description: Defines the CHT verification framework and provenance output for the Gate phase of the IDG cycle. Use when entering the Gate phase, verifying document completeness and truthfulness, running CHT scores, deciding DELIVER vs REVISE vs ESCALATE, or producing provenance metadata blocks.
 metadata:
   methodology: IDG
@@ -95,7 +95,7 @@ When revising:
 3. Re-check the specific dimension that failed
 4. Deliver with a note on what was revised
 
-**Hard cap: one revision pass.** If the document still has issues after revision, deliver it with the remaining issues explicitly flagged in the provenance metadata. The requester can provide additional context for a follow-up pass rather than the Scribe entering an unbounded loop.
+**Hard cap: one revision pass.** If the document still has issues after revision, deliver it with the remaining issues explicitly flagged in the provenance metadata. The requester can provide additional context for a follow-up pass rather than Orran entering an unbounded loop.
 
 ---
 
@@ -108,7 +108,7 @@ Every delivered document includes a provenance block at the end:
 
 ## Provenance
 
-- **Scribe version**: <version>
+- **Orran version**: <version>
 - **Document type**: [type]
 - **Generated**: [timestamp]
 - **Source artifacts**:
@@ -151,7 +151,7 @@ mcp__crystalium__ingest(
 )
 ```
 
-This records the document at T1 (`from.eidolon=idg` drives tier derivation).
+This records the document at T1 (`from.eidolon=orran` drives tier derivation).
 
 If no ECL sidecar is present, commit an episodic note directly:
 
@@ -159,11 +159,11 @@ If no ECL sidecar is present, commit an episodic note directly:
 mcp__crystalium__commit(
   layer      = "episodic",
   payload    = <document type + CHT scores + key decisions/gaps summary>,
-  provenance = { author_agent: "idg", document_type: <type> }
+  provenance = { author_agent: "orran", document_type: <type> }
 )
 ```
 
-`author_agent` MUST be `"idg"` on every direct commit.
+`author_agent` MUST be `"orran"` on every direct commit.
 
 ### Session end
 
@@ -173,14 +173,14 @@ After ingest (or after delivery if CRYSTALIUM is absent), call:
 mcp__crystalium__session_end()
 ```
 
-This triggers Dream consolidation asynchronously. Call it once per IDG dispatch
+This triggers Dream consolidation asynchronously. Call it once per Orran dispatch
 completion. Dream promotes corroborated episodic entries (terminology conventions,
 structural patterns) to the semantic layer — improving future recall quality.
 
 **Graceful skip:** if `mcp__crystalium__*` tools are unavailable (CRYSTALIUM not
 installed), skip ingest and session_end and mark the Gate phase complete normally.
-Never hard-fail on absent CRYSTALIUM tools. IDG is EIIS-standalone-conformant.
+Never hard-fail on absent CRYSTALIUM tools. Orran is EIIS-standalone-conformant.
 
 ---
 
-*Scribe — Verification Skill*
+*Orran — Verification Skill*

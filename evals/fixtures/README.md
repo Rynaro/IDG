@@ -7,7 +7,7 @@ Sample artefacts used by EIIS conformance and regression checks.
 A sample manifest produced by running:
 
 ```
-bash install.sh --target ./.eidolons/idg --hosts codex --non-interactive --force
+bash install.sh --target ./.eidolons/orran --hosts codex --non-interactive --force
 ```
 
 against an empty consumer cwd. The file is captured here (with `target`

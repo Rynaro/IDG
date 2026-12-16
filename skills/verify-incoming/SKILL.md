@@ -1,16 +1,16 @@
 ---
-name: idg-verify-incoming
-description: Blocking symmetric receiver integrity gate for inbound ECL hand-offs to IDG. Use automatically when reading any upstream artefact with a sibling .envelope.json — verifies SHA-256 integrity via orchestrator trace, validates contract conformance, and refuses (does not process) on any failure. Do NOT use for non-ECL artefacts or when no envelope sidecar is present.
+name: orran-verify-incoming
+description: Blocking symmetric receiver integrity gate for inbound ECL hand-offs to Orran. Use automatically when reading any upstream artefact with a sibling .envelope.json — verifies SHA-256 integrity via orchestrator trace, validates contract conformance, and refuses (does not process) on any failure. Do NOT use for non-ECL artefacts or when no envelope sidecar is present.
 metadata:
   methodology: IDG
 ---
 
-# Verify-Incoming Skill — IDG (blocking, symmetric)
+# Verify-Incoming Skill — Orran (blocking, symmetric)
 
-Loaded when reading any upstream artefact handed off to IDG that carries a sibling `.envelope.json`. Blocking receiver integrity gate (ECL §6.2.2).
+Loaded when reading any upstream artefact handed off to Orran that carries a sibling `.envelope.json`. Blocking receiver integrity gate (ECL §6.2.2).
 
 Receiver-side integrity gate for inbound ECL hand-offs. When an upstream
-artefact arrives with a sibling `.envelope.json`, IDG MUST NOT process the
+artefact arrives with a sibling `.envelope.json`, Orran MUST NOT process the
 payload unless its SHA-256 integrity has been **verified and passed**. This is
 the **blocking** posture mandated by ECL §6.2.2 ("a receiver SHALL NOT process a
 payload whose integrity tag does not match"). It is **symmetric**: every Eidolon
@@ -26,9 +26,9 @@ in the roster ships this same gate, so no hand-off edge can silently skip it.
 
 ## Where the cryptographic check runs (and why the receiver only reads)
 
-IDG's tool surface cannot run the SHA-256 gate itself (receiver Eidolons
+Orran's tool surface cannot run the SHA-256 gate itself (receiver Eidolons
 have restricted or no Bash). The mechanical check therefore runs **at the
-orchestrator**, once, before IDG is dispatched:
+orchestrator**, once, before Orran is dispatched:
 
 ```sh
 # Orchestrator pre-step (host LLM, full Bash) — already shipped in the nexus CLI:
@@ -38,7 +38,7 @@ eidolons run --verify <artefact>.envelope.json --verify-block  # gates the route
 ```
 
 The gate writes a `verify_pass` (or `verify_fail`) trace event keyed by
-`message_id`. IDG then enforces the result using **only `Read`** — no Bash
+`message_id`. Orran then enforces the result using **only `Read`** — no Bash
 required:
 
 1. Read `.eidolons/.trace/<thread_id>.jsonl` (the `thread_id` is
@@ -49,7 +49,7 @@ required:
 4. **`verify_fail`, or no matching event** → integrity unconfirmed → **REFUSE**
    (see Failure Mode). Do **not** process the payload.
 
-**Defense-in-depth (optional):** if IDG's host happens to grant Bash with
+**Defense-in-depth (optional):** if Orran's host happens to grant Bash with
 `eidolons` on PATH, it MAY independently re-run `eidolons verify-envelope
 <env> --block` and abort on a non-zero exit. The orchestrator pre-verify is the
 contract; self-verification is an additional guard, never a replacement.
@@ -63,7 +63,7 @@ available):
 
 ```
 mcp__crystalium__recall(
-  scope  = { project: <cwd-project>, agent_class_visibility: "idg" },
+  scope  = { project: <cwd-project>, agent_class_visibility: "orran" },
   query  = <artefact GOAL + from.eidolon + artifact.kind>,
   k      = 5,
   layers = ["semantic", "episodic", "procedural"]
@@ -104,19 +104,21 @@ silently and process normally.
 
 ---
 
-## Inbound edges IDG accepts
+## Inbound edges Orran accepts
 
-`to.eidolon` MUST equal `idg`. `from.eidolon` MUST be a declared upstream
+Apply [member IDs](../../SPEC.md#member-ids) to both endpoints for the following checks. Verify the original bytes.
+
+`to.eidolon` MUST equal `orran`. `from.eidolon` MUST be a declared upstream
 sender. Performative and `artifact.kind` are validated against the ECL inbound
-contract `contracts/<from>-to-idg.yaml` (source of truth); the table below
+contract `contracts/<from>-to-orran.yaml` (source of truth); the table below
 is the convenience summary:
 
 | from | performative(s) | `artifact.kind` |
 |---|---|---|
-| `atlas` | PROPOSE, INFORM | `scout-report` |
+| `locke` | PROPOSE, INFORM | `scout-report` |
 | `spectra` | PROPOSE, INFORM | `spec` |
 | `apivr` | INFORM, PROPOSE | `change-summary` |
-| `vigil` | PROPOSE, INFORM | `root-cause-report` |
+| `nashu` | PROPOSE, INFORM | `root-cause-report` |
 
 A hand-off whose `from.eidolon` is not listed, or whose performative /
 `artifact.kind` is not allowed for that edge, is an `UNDECLARED_EDGE` /
@@ -129,9 +131,9 @@ A hand-off whose `from.eidolon` is not listed, or whose performative /
 On **any** integrity or contract failure:
 
 1. Append a `verify_fail` event to `.eidolons/.trace/<thread_id>.jsonl`.
-2. Print to stderr: `[idg-verify-incoming] REFUSE: <FAILURE_CODE> from <from.eidolon>`.
+2. Print to stderr: `[orran-verify-incoming] REFUSE: <FAILURE_CODE> from <from.eidolon>`.
 3. **Do not process the payload.** Hand control back to the **orchestrator** with
-   a refusal. The orchestrator routes the failure to **VIGIL** (integrity /
+   a refusal. The orchestrator routes the failure to **Nashu** (integrity /
    tamper investigation) or to the **human** — never a silent retry, never a
    silent process-anyway.
 
@@ -149,8 +151,8 @@ On `verify_pass`, if the envelope carries the optional `ise` block, surface
 `ise.assertion_grade` (`unverified` / `self-attested` / `validated` /
 `human-reviewed`) into working memory alongside the trace fields, so the
 chronicle's provenance block can record whether the upstream artefact was
-mechanically validated or only self-attested. IDG emits no envelopes of its
-own (`handoffs.emits = []`), so this is **consumption-only** — IDG never sets
+mechanically validated or only self-attested. Orran emits no envelopes of its
+own (`handoffs.emits = []`), so this is **consumption-only** — Orran never sets
 `ise` on anything it produces.
 
 ---
@@ -163,12 +165,12 @@ envelope is unparseable, use `unknown`.
 
 **verify_pass:**
 ```json
-{"ts":"<RFC3339>","event":"verify_pass","message_id":"<uuid>","thread_id":"<uuid>","from":"<eidolon>@<version>","to":"idg@<version>","performative":"<performative>","integrity_method":"sha256"}
+{"ts":"<RFC3339>","event":"verify_pass","message_id":"<uuid>","thread_id":"<uuid>","from":"<eidolon>@<version>","to":"orran@<version>","performative":"<performative>","integrity_method":"sha256"}
 ```
 
 **verify_fail:**
 ```json
-{"ts":"<RFC3339>","event":"verify_fail","message_id":"<uuid>","thread_id":"<uuid>","from":"<eidolon>@<version>","to":"idg@<version>","integrity_method":"sha256","verify_failure_code":"<CODE>","decision":"refused"}
+{"ts":"<RFC3339>","event":"verify_fail","message_id":"<uuid>","thread_id":"<uuid>","from":"<eidolon>@<version>","to":"orran@<version>","integrity_method":"sha256","verify_failure_code":"<CODE>","decision":"refused"}
 ```
 
 ---
@@ -187,4 +189,4 @@ envelope is unparseable, use `unknown`.
 
 ---
 
-*Scribe — Verify-Incoming Skill*
+*Orran — Verify-Incoming Skill*

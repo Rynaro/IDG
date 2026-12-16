@@ -1,16 +1,16 @@
 ---
-name: idg-esl-hop
-description: "ESL lifecycle hop — when the cortex routes a verified, drift-checked change to IDG in an ESL-enabled project (tonberry MCP available), the Scribe owns the archived hop: archive the change folder, chronicle the lifecycle outcome with provenance, and route the promotion-intent envelope to CRYSTALIUM. Absent tonberry → document normally (ESL opt-in)."
+name: orran-esl-hop
+description: "ESL lifecycle hop — when the cortex routes a verified, drift-checked change to Orran in an ESL-enabled project (tonberry MCP available), Orran owns the archived hop: archive the change folder, chronicle the lifecycle outcome with provenance, and route the promotion-intent envelope to CRYSTALIUM. Absent tonberry → document normally (ESL opt-in)."
 metadata:
   methodology: IDG
 ---
 
-# IDG — ESL Lifecycle Hop
+# Orran — ESL Lifecycle Hop
 
 Use this skill in an **ESL-enabled project** (`mcp__tonberry__*` tools available)
 when the cortex routes a change to you that is already **verified** and
 **drift-checked**. You own the **archived** hop of the Eidolons Spec Lifecycle
-(ESL) — the Scribe closes the loop by chronicling the outcome and promoting the
+(ESL) — Orran closes the loop by chronicling the outcome and promoting the
 spec-of-record.
 
 For the full lifecycle, stage definitions, and role bindings, see the nexus
@@ -46,9 +46,9 @@ cortex `methodology/cortex/esl-protocol.md`.
 - **Graceful skip** — if `mcp__tonberry__*` tools are unavailable, document the
   change normally via your standard cycle and **never hard-fail**. Likewise if
   `mcp__crystalium__*` is unavailable, the promotion intent stays on disk. ESL is
-  opt-in; IDG is EIIS-standalone-conformant and works without tonberry or
+  opt-in; Orran is EIIS-standalone-conformant and works without tonberry or
   CRYSTALIUM.
 
 ---
 
-*Scribe — ESL Lifecycle Hop*
+*Orran — ESL Lifecycle Hop*

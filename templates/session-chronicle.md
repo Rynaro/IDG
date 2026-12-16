@@ -87,13 +87,13 @@ Use for documenting coding sessions — what happened, what changed, what was de
 
 | Step | from → to | performative | message_id | verify | ise_grade |
 |---|---|---|---|---|---|
-| 1 | … → idg | … | … | pass | unverified / self-attested / validated / human-reviewed / — |
+| 1 | … → orran | … | … | pass | unverified / self-attested / validated / human-reviewed / — |
 
 ---
 
 ## Provenance
 
-- **Scribe version**: <version>
+- **Orran version**: <version>
 - **Document type**: session-chronicle
 - **Generated**: [timestamp]
 - **Source artifacts**: [list; ECL envelope sources may be cited as `ecl://thread/<thread_id>/message/<message_id>`; when the envelope carries `ise.assertion_grade`, append it, e.g. `(validated)`, so upstream work that was mechanically validated is distinguishable from work that was only self-attested]
@@ -113,4 +113,4 @@ Use for documenting coding sessions — what happened, what changed, what was de
 
 ---
 
-*Scribe — Session Chronicle Template*
+*Orran — Session Chronicle Template*

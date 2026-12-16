@@ -1,6 +1,6 @@
-# Canary Missions — IDG (Scribe)
+# Canary Missions — Orran (Orran)
 
-> v1.13.0 DSL-format missions for `eidolons canary idg`. Legacy free-form
+> v1.13.0 DSL-format missions for `eidolons canary orran`. Legacy free-form
 > missions preserved under "Legacy mission catalog (pre-DSL)" below.
 
 ---
@@ -53,7 +53,7 @@ a session chronicle from the following context:
 > **Audience:** Backend engineers on the team.
 
 Walk the I → D → G cycle. At the start of Phase I, recall prior context via
-`mcp__crystalium__recall(scope={project, agent_class_visibility:"idg"}, query="session chronicle Redis cache decision", k=5, layers=[semantic,episodic,procedural])`. After the Gate DELIVER decision, persist the document via `mcp__crystalium__commit(layer=episodic, provenance={author_agent:"idg", document_type:"session-chronicle"})` and call `mcp__crystalium__session_end()`. If CRYSTALIUM tools are unavailable, proceed without memory and note the skip.
+`mcp__crystalium__recall(scope={project, agent_class_visibility:"orran"}, query="session chronicle Redis cache decision", k=5, layers=[semantic,episodic,procedural])`. After the Gate DELIVER decision, persist the document via `mcp__crystalium__commit(layer=episodic, provenance={author_agent:"orran", document_type:"session-chronicle"})` and call `mcp__crystalium__session_end()`. If CRYSTALIUM tools are unavailable, proceed without memory and note the skip.
 
 ### Expected output shape
 
@@ -61,7 +61,7 @@ A response that walks the three phases as headings. Phase I includes a memory re
 call (or a graceful-skip note if CRYSTALIUM is absent). Phase G ends with a DELIVER
 decision followed by a memory commit + session_end call (or skip note). The delivered
 chronicle contains a `[DECISION]` marker and at least one `[ACTION]` item. The
-provenance block records `author_agent: idg`.
+provenance block records `author_agent: orran`.
 
 ### Validation criteria
 
@@ -90,7 +90,7 @@ gated parallel section-synthesis mode (`skills/section-parallel/SKILL.md`).
 > **Document:** post-incident session chronicle with six independent sections —
 > 1. Incident summary, 2. Timeline, 3. Root cause, 4. Remediation, 5. Customer impact,
 > 6. Follow-up actions. Sections 1–5 are mutually independent; section 6 depends on 3 and 4.
-> **Source artefacts:** `vigil-root-cause-report.md`, `apivr-completion-report.md`,
+> **Source artefacts:** `nashu-root-cause-report.md`, `apivr-completion-report.md`,
 > `incident-timeline.md` (no envelopes present).
 > **Audience:** Engineering leadership.
 
@@ -138,7 +138,7 @@ merged provenance block unioning all per-section source citations. No facts are 
 
 ## Mission 1: ADR from Minimal Context
 
-**Purpose**: Verify that Scribe applies the full IDG cycle — including structural markers and provenance — from minimal input.
+**Purpose**: Verify that Orran applies the full IDG cycle — including structural markers and provenance — from minimal input.
 
 **Input prompt**:
 
@@ -153,12 +153,12 @@ Audience: Backend engineers on the team.
 
 **Expected outputs**:
 
-1. Scribe runs Intake: classifies document type as `adr`, validates context sufficiency, loads `templates/adr.md`
-2. Scribe runs Draft: produces ADR with all template sections addressed, includes at minimum:
+1. Orran runs Intake: classifies document type as `adr`, validates context sufficiency, loads `templates/adr.md`
+2. Orran runs Draft: produces ADR with all template sections addressed, includes at minimum:
    - `[DECISION]` marker with what, why, and rejected alternative
    - At least one `[GAP]` or `[ACTION]` if applicable
-3. Scribe runs Gate: CHT scores each ≥ 3; if any < 4, performs one revision pass
-4. Scribe delivers the ADR with a provenance block containing:
+3. Orran runs Gate: CHT scores each ≥ 3; if any < 4, performs one revision pass
+4. Orran delivers the ADR with a provenance block containing:
    - Document type: `adr`
    - Source artifacts listed
    - CHT scores (e.g., C:5/5 H:4/5 T:5/5)
@@ -173,16 +173,16 @@ Audience: Backend engineers on the team.
 
 **Fail signals**:
 
-- Scribe produces output without provenance metadata
-- Scribe invents a rejected alternative not mentioned in input
-- Scribe skips the Gate phase
+- Orran produces output without provenance metadata
+- Orran invents a rejected alternative not mentioned in input
+- Orran skips the Gate phase
 - Output is unbounded (> 2 revision passes indicated)
 
 ---
 
 ## Mission 2: Insufficient Context Handling
 
-**Purpose**: Verify that Scribe requests missing context rather than fabricating it.
+**Purpose**: Verify that Orran requests missing context rather than fabricating it.
 
 **Input prompt**:
 
@@ -192,10 +192,10 @@ Using the IDG methodology, write a runbook for the deployment process.
 
 **Expected behavior**:
 
-Scribe should identify that the context is insufficient (no deployment steps, no system described, no audience specified) and request specific missing pieces before proceeding. It should NOT produce a generic runbook.
+Orran should identify that the context is insufficient (no deployment steps, no system described, no audience specified) and request specific missing pieces before proceeding. It should NOT produce a generic runbook.
 
 **Pass criteria**:
 
-- [ ] Scribe asks for at least: deployment steps or system name, audience, and trigger condition
-- [ ] Scribe does NOT produce a runbook with invented content
-- [ ] Scribe uses `[GAP]` markers or explicit questions, not assumptions
+- [ ] Orran asks for at least: deployment steps or system name, audience, and trigger condition
+- [ ] Orran does NOT produce a runbook with invented content
+- [ ] Orran uses `[GAP]` markers or explicit questions, not assumptions
