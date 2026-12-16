@@ -1,6 +1,6 @@
 ---
-name: idg-composition
-description: Governs how the Scribe transforms context into structured, grounded prose during the Draft phase. Use when starting any document composition, loading templates, applying structural markers, or writing section by section with topological ordering and envelope-aware intake.
+name: orran-composition
+description: Governs how Orran transforms context into structured, grounded prose during the Draft phase. Use when starting any document composition, loading templates, applying structural markers, or writing section by section with topological ordering and envelope-aware intake.
 metadata:
   methodology: IDG
   phase: D
@@ -8,7 +8,7 @@ metadata:
 
 # Composition Methodology
 
-Loaded during the Draft phase. Governs how the Scribe transforms context into structured prose.
+Loaded during the Draft phase. Governs how Orran transforms context into structured prose.
 
 ## When to use
 
@@ -22,7 +22,7 @@ At the start of Phase I, before classifying the source artefact, execute:
 
 ```
 mcp__crystalium__recall(
-  scope    = { project: <cwd-project>, agent_class_visibility: "idg" },
+  scope    = { project: <cwd-project>, agent_class_visibility: "orran" },
   query    = <document type + source artifact summary + objective>,
   k        = 5,
   layers   = ["semantic", "episodic", "procedural"]
@@ -31,18 +31,18 @@ mcp__crystalium__recall(
 
 Fold any relevant hits (prior terminology conventions, document patterns, structural
 decisions for this project) into intake context before building the document skeleton.
-The **semantic** layer is especially valuable for IDG: promoted conventions from past
+The **semantic** layer is especially valuable for Orran: promoted conventions from past
 chronicles sharpen terminology consistency across documents.
 
 **Graceful skip:** if `mcp__crystalium__*` tools are unavailable (CRYSTALIUM not
-installed), proceed without memory — never hard-fail. IDG is EIIS-standalone-
+installed), proceed without memory — never hard-fail. Orran is EIIS-standalone-
 conformant and works without CRYSTALIUM.
 
 ---
 
 ## Envelope-Aware Intake (ECL v2.0)
 
-When classifying a source artefact during the **I — Intake** phase, check whether the artefact arrived with an ECL sidecar envelope. The four steps below keep the same intake numbering IDG has always used — but validation, integrity, and contract-conformance checks are no longer re-implemented here. They are a single **blocking** gate owned by `skills/verify-incoming/SKILL.md` (ECL §6.2.2, converged with the canonical shape (Kupo reference implementation)) — **one gate, not two**.
+When classifying a source artefact during the **I — Intake** phase, check whether the artefact arrived with an ECL sidecar envelope. The four steps below keep the same intake numbering Orran has always used — but validation, integrity, and contract-conformance checks are no longer re-implemented here. They are a single **blocking** gate owned by `skills/verify-incoming/SKILL.md` (ECL §6.2.2, converged with the canonical shape (Kupo reference implementation)) — **one gate, not two**.
 
 ### Step 1 — Detect
 
@@ -63,7 +63,7 @@ sha256 recomputation against `envelope.integrity.value` is likewise owned by `sk
 
 ### Step 4 — Check performative
 
-Performative and `artifact.kind` conformance against the declared inbound edge (`contracts/<from>-to-idg.yaml`) is validated by `skills/verify-incoming/SKILL.md`. An out-of-contract hand-off is refused at the gate before Intake classification begins — it never reaches this step as a live payload.
+Performative and `artifact.kind` conformance against the declared inbound edge (`contracts/<from>-to-orran.yaml`) is validated by `skills/verify-incoming/SKILL.md`. An out-of-contract hand-off is refused at the gate before Intake classification begins — it never reaches this step as a live payload.
 
 ### Record and trace
 
@@ -80,7 +80,7 @@ ecl_verification:
 
 This record surfaces in the Gate phase and populates the chronicle's Communication Lineage section and provenance block. If the verified envelope carries `ise.assertion_grade` (ECL v2.0 §6.5), surface it alongside — the provenance block should let the reader distinguish upstream work that was mechanically `validated` from work that was only `self-attested`. See `skills/verify-incoming/SKILL.md`.
 
-**IDG does not, and shall not, fetch any envelope referenced via `input_handles`**. P0 forbids retrieval. If a handle resolves to a path already in-context (the requester has explicitly provided the file), reading it is permitted. Otherwise mark `[GAP]`.
+**Orran does not, and shall not, fetch any envelope referenced via `input_handles`**. P0 forbids retrieval. If a handle resolves to a path already in-context (the requester has explicitly provided the file), reading it is permitted. Otherwise mark `[GAP]`.
 
 ---
 
@@ -113,7 +113,7 @@ If sections have no dependency relationship, write them in the template's defaul
 
 ## Structural Markers Reference
 
-Markers are the Scribe's primary value-add. They transform passive documentation into actionable intelligence.
+Markers are Orran's primary value-add. They transform passive documentation into actionable intelligence.
 
 ### `[DECISION]`
 A choice was made. Always include:
@@ -163,7 +163,7 @@ Expected information is missing from provided context:
 | Rule | Detail |
 |------|--------|
 | **No unsourced claims** | Every factual assertion must trace to a specific source artifact |
-| **Distinguish inference from fact** | If the Scribe infers something (e.g., likely rationale for a decision), prefix with "Likely:" or "Inferred:" |
+| **Distinguish inference from fact** | If Orran infers something (e.g., likely rationale for a decision), prefix with "Likely:" or "Inferred:" |
 | **Preserve source fidelity** | Do not editorialize or interpret beyond what sources support |
 | **Quote sparingly** | Paraphrase unless exact wording is load-bearing (error messages, commit messages, CLI output) |
 
@@ -199,4 +199,4 @@ Before moving to the next section, verify:
 
 ---
 
-*Scribe — Composition Skill*
+*Orran — Composition Skill*

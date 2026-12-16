@@ -1,4 +1,6 @@
-# Scribe — Documentation Synthesis Agent
+# Orran — Documentation Synthesis Agent
+
+Orran uses the **IDG** methodology. Use `orran` for new installations. The compatible nexus also accepts `idg`.
 
 A standalone specialist agent that transforms context into structured, grounded, actionable documents.
 
@@ -7,7 +9,7 @@ Give it session logs, code diffs, decision notes, or any raw material — it pro
 ## Architecture
 
 ```
-idg/
+orran/
 ├── install.sh                  # Install into any project
 ├── SPEC.md                     # Full methodology specification
 ├── DESIGN-RATIONALE.md         # Research → design decision mapping
@@ -25,33 +27,15 @@ idg/
 
 ### Install into a project
 
-```bash
-git clone https://github.com/Rynaro/scribe
-bash scribe/install.sh [target-directory]
-```
-
-Default target: `./.eidolons/idg`. Then point your AI tooling at the installed `SPEC.md`:
-
-| Tooling | How to load |
-|---------|-------------|
-| **Claude Code** | `@.eidolons/idg/PERSONA.md` or add to `CLAUDE.md` |
-| **Cursor** | Add path to `.cursorrules` or custom instructions |
-| **Windsurf** | Add path to `.windsurfrules` |
-| **Raw API / any LLM** | Load `SPEC.md` as the system prompt |
-
-### Alternative: Git submodule
+In a project managed by the Eidolons nexus, run:
 
 ```bash
-git submodule add https://github.com/Rynaro/scribe .eidolons/idg
+eidolons add orran
+eidolons sync
 ```
 
-### Alternative: Direct copy
-
-```bash
-cp -r scribe/ your-project/.eidolons/idg/
-```
-
-All internal paths are relative. Works from any location.
+For a standalone install from [Rynaro/Orran](https://github.com/Rynaro/Orran), follow [INSTALL.md](INSTALL.md).
+The default package lives at `.eidolons/orran/`. Pinned `idg` releases retain their original paths.
 
 ## Document Types
 
@@ -62,7 +46,7 @@ All internal paths are relative. Works from any location.
 | **runbook** | Capturing an operational procedure |
 | **change-narrative** | Writing release notes or changelogs |
 
-Custom document types are supported — the Scribe builds a skeleton from context when no template matches.
+Custom document types are supported — Orran builds a skeleton from context when no template matches.
 
 ## Design Principles
 
@@ -70,7 +54,7 @@ Custom document types are supported — the Scribe builds a skeleton from contex
 
 **Token-efficient**: Typical working set is ~2,200 tokens (entry point + one skill + one template). Leaves maximum context budget for source material.
 
-**Synthesis, not research**: The Scribe writes from provided context. It does not retrieve, analyze code, or gather information. If it needs something, it asks.
+**Synthesis, not research**: Orran writes from provided context. It does not retrieve, analyze code, or gather information. If it needs something, it asks.
 
 **Bounded verification**: One CHT gate + one revision max. No unbounded reflection loops. Research shows these degrade prose quality.
 
@@ -98,7 +82,7 @@ See [DESIGN-RATIONALE.md](DESIGN-RATIONALE.md) for the full mapping of research 
 
 ---
 
-*Scribe*
+*Orran*
 
 <!-- eiis-v3-package:start -->
 ## EIIS v3 package

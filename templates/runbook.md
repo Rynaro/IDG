@@ -95,7 +95,7 @@ Use for operational procedures — deployments, incident response, maintenance t
 
 ## Provenance
 
-- **Scribe version**: <version>
+- **Orran version**: <version>
 - **Document type**: runbook
 - **Generated**: [timestamp]
 - **Source artifacts**: [list; ECL envelope sources MAY be cited as `ecl://thread/<thread_id>/message/<message_id>`; when the envelope carries `ise.assertion_grade`, append it, e.g. `(validated)`, so upstream work that was mechanically validated is distinguishable from work that was only self-attested]
@@ -116,4 +116,4 @@ Use for operational procedures — deployments, incident response, maintenance t
 
 ---
 
-*Scribe — Runbook Template*
+*Orran — Runbook Template*

@@ -6,7 +6,7 @@
 #   2. It does NOT declare warn-only / "payload is always processed" / "process anyway".
 #   3. install.sh (non-interactive) installs skills/verify-incoming/SKILL.md into the target.
 #   4. install.manifest.json records skills/verify-incoming/SKILL.md (source_path).
-#   5. The vendor copy .claude/skills/idg-verify-incoming/SKILL.md is installed
+#   5. The vendor copy .claude/skills/orran-verify-incoming/SKILL.md is installed
 #      when claude-code host is wired.
 
 load helpers.bash
@@ -44,10 +44,10 @@ teardown() {
   [ "$status" -ne 0 ]
 }
 
-@test "skills/verify-incoming/SKILL.md has canonical frontmatter (name: idg-verify-incoming)" {
+@test "skills/verify-incoming/SKILL.md has canonical frontmatter (name: orran-verify-incoming)" {
   run grep -m1 '^name:' "${REPO_ROOT}/skills/verify-incoming/SKILL.md"
   [ "$status" -eq 0 ]
-  [[ "$output" == "name: idg-verify-incoming" ]]
+  [[ "$output" == "name: orran-verify-incoming" ]]
 }
 
 @test "skills/verify-incoming/SKILL.md frontmatter has a non-empty description:" {

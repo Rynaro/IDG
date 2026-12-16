@@ -1,14 +1,14 @@
-# Installing IDG
+# Installing Orran
 
 ## Through the Eidolons nexus
 
 ```bash
-eidolons add idg
+eidolons add orran
 eidolons sync
 eidolons harness check
 ```
 
-The nexus installs the canonical package below `.eidolons/idg/`
+The nexus installs the canonical package below `.eidolons/orran/`
 and owns all Claude Code, Codex, Copilot, Cursor, and OpenCode discovery
 adapters. This repository does not ship vendor-specific copies.
 
@@ -16,7 +16,7 @@ adapters. This repository does not ship vendor-specific copies.
 
 ```bash
 bash install.sh \
-  --target ./.eidolons/idg \
+  --target ./.eidolons/orran \
   --hosts raw \
   --non-interactive \
   --force

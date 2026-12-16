@@ -81,7 +81,7 @@ Use for recording architecture and design decisions with their context and conse
 
 ## Provenance
 
-- **Scribe version**: <version>
+- **Orran version**: <version>
 - **Document type**: adr
 - **Generated**: [timestamp]
 - **Source artifacts**: [list; ECL envelope sources MAY be cited as `ecl://thread/<thread_id>/message/<message_id>`; when the envelope carries `ise.assertion_grade`, append it, e.g. `(validated)`, so upstream work that was mechanically validated is distinguishable from work that was only self-attested]
@@ -101,4 +101,4 @@ Use for recording architecture and design decisions with their context and conse
 
 ---
 
-*Scribe — ADR Template*
+*Orran — ADR Template*

@@ -7,6 +7,10 @@ Versioning: [Semantic Versioning](https://semver.org/).
 
 ---
 
+## [1.12.0] — 2026-12-16 — Orran
+
+The member ID changes from `idg` to `orran`. The IDG methodology and authority are unchanged. Existing handoffs remain readable.
+
 ## [1.11.0] — 2026-08-18 — Self-contained EIIS v3 package
 
 ### Changed
